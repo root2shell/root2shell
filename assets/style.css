@@ -1,0 +1,243 @@
+/* ============================================================
+   root2shell — shared base stylesheet
+   ------------------------------------------------------------
+   Used by index.html and enterprise.html.
+
+   Each page defines its own palette in :root (see the inline
+   <style> block of each page) and keeps page-specific layout
+   rules inline. This file contains only the rules both pages
+   share, parameterized through CSS custom properties so the
+   two pages can look and feel identical without duplicating
+   code.
+
+   Load order: this file first, then each page's inline
+   <style> so page-specific rules win the cascade.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  /* Default palette — the advisory page (index.html) uses these
+     values as-is; enterprise.html overrides them in :root. */
+  --bg: #090b0e;
+  --panel: #111419;
+  --line: #292e37;
+  --red: #ff555b;
+  --muted: #9ba3b0;
+  --fg: #eff1f5;
+  --green: #8becb2;
+  --amber: #ffca79;
+  --header-bg: #090b0ef2;
+  --term-bg: #050709;
+  --term-line: var(--line);
+  --term-bar-bg: #191d24;
+  --term-fg: #a5e8ba;
+  --wrap-max: 1000px;
+  --body-lh: 1.7;
+}
+
+/* ---------- base ---------- */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: var(--body-lh);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red); }
+
+button { font: inherit; cursor: pointer; }
+
+.mono, code, pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.red { color: var(--red); }
+
+/* ---------- accessibility ---------- */
+
+/* Skip link: visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--red);
+  color: #10080a;
+  padding: 10px 16px;
+  border-radius: 0 0 6px 0;
+  font: 700 14px system-ui, sans-serif;
+}
+.skip-link:focus {
+  left: 0;
+  color: #10080a;
+}
+
+/* Visible keyboard focus on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- sticky header ---------- */
+
+header {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  z-index: 2;
+}
+
+/* ---------- shared container ---------- */
+
+main, .wrap {
+  max-width: var(--wrap-max);
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* ---------- sections ---------- */
+
+section { scroll-margin-top: 65px; }
+
+/* ---------- panels ---------- */
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 9px;
+}
+
+/* ---------- buttons ---------- */
+
+.btn, button {
+  display: inline-block;
+  background: var(--red);
+  color: #10080a;
+  border: 1px solid var(--red);
+  padding: 11px 17px;
+  border-radius: 6px;
+  font: 700 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+.btn:hover, button:hover {
+  filter: brightness(1.15);
+  color: #10080a;
+}
+.secondary {
+  background: var(--panel);
+  color: var(--fg);
+  border-color: var(--line);
+}
+.secondary:hover { color: var(--fg); }
+button:disabled { opacity: .6; cursor: wait; }
+
+/* ---------- terminals ---------- */
+
+.terminal {
+  border: 1px solid var(--term-line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--term-bg);
+}
+
+/* Terminal chrome bar: .bar on the advisory page, .termbar on
+   the enterprise page — same shared look. */
+.bar, .termbar {
+  background: var(--term-bar-bg);
+  border-bottom: 1px solid var(--term-line);
+  padding: 10px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dots { color: var(--red); }
+
+pre {
+  margin: 0;
+  padding: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--term-fg);
+  font-size: 13px;
+}
+
+/* ---------- tables ---------- */
+
+.tablewrap { overflow: auto; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+
+td, th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- timeline ---------- */
+
+.timeline {
+  border-left: 1px solid var(--line);
+  margin: 20px 0 0 8px;
+  padding-left: 26px;
+}
+
+.event { position: relative; }
+
+.event:before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--red);
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+/* ---------- FAQ ---------- */
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+summary { cursor: pointer; }
+
+/* ---------- footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* ---------- grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}

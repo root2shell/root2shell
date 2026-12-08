@@ -1,0 +1,33 @@
+# Lightweight sanity checks for the static site.
+# Runs the dependency-free checker in scripts/check.py on every push and
+# pull request, so broken links, unbalanced tags, sitemap drift and other
+# regressions are caught before the Pages deploy runs.
+name: Check site
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Runs on pull requests targeting any branch
+  pull_request:
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Read-only is enough: this workflow only checks files, it never deploys.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run site checks
+        run: python3 scripts/check.py
