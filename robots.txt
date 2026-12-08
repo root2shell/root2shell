@@ -1,0 +1,7 @@
+# root2shell — parody website, no real exploits here.
+# Everything on this site is satire. Crawl away.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://root2shell.com/sitemap.xml
